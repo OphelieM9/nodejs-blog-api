@@ -1,0 +1,269 @@
+# NODEJS-BLOG-API
+
+A complete REST API built with Node.js and Express.js featuring JWT authentication, article and comment management, profile picture uploads, ownership protection, and secure middleware configuration.
+
+---
+
+# Features
+
+- User registration and login
+- JWT authentication
+- Password hashing with bcrypt
+- CRUD operations for articles
+- CRUD operations for comments
+- User update and deletion
+- Profile picture upload system
+- Ownership verification for articles and comments
+- Request validation with express-validator
+- Secure middleware setup
+- RESTful API architecture
+- Organized folder structure
+
+---
+
+# Tech Stack
+
+- Node.js
+- Express.js
+- JSON Web Token (JWT)
+- bcrypt
+- Multer
+- Helmet
+- CORS
+- dotenv
+- express-validator
+- Morgan
+- UUID
+
+---
+
+# Project Structure
+
+```bash
+NODEJS-BLOG-API/
+│
+├── config/
+├── controllers/
+├── data/
+├── middlewares/
+├── routes/
+├── uploads/
+├── validators/
+├── app.js
+├── package.json
+└── .env
+```
+
+---
+
+# Authentication
+
+Protected routes require a valid JWT token in the request headers:
+
+```http
+Authorization: Bearer your_token_here
+```
+
+---
+
+# Main Routes
+
+## Users Routes
+
+| Method | Route | Description |
+|---|---|---|
+| POST | `/users/register` | Register a new user |
+| POST | `/users/login` | Login user |
+| PUT | `/users/updateUser/:id` | Update user |
+| DELETE | `/users/deleteUser/:id` | Delete user |
+
+---
+
+## Articles Routes
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/articles/` | Get all articles |
+| GET | `/articles/my-articles` | Get authenticated user's articles |
+| POST | `/articles/createArticle` | Create article |
+| PUT | `/articles/updateArticle/:id` | Update article |
+| DELETE | `/articles/deleteArticle/:id` | Delete article |
+
+---
+
+## Comments Routes
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/comments/:articleId` | Get comments for an article |
+| POST | `/comments/createComment/:articleId` | Create comment |
+| PUT | `/comments/updateComment/:id` | Update comment |
+| DELETE | `/comments/deleteComment/:id` | Delete comment |
+
+---
+
+## Pictures Routes
+
+| Method | Route | Description |
+|---|---|---|
+| POST | `/pictures/addPicture/:userId` | Upload profile picture |
+| DELETE | `/pictures/deletePicture/:userId` | Delete profile picture |
+
+---
+
+# Security
+
+This API includes several security layers:
+
+- JWT authentication
+- Password hashing with bcrypt
+- Protected routes
+- Ownership verification
+- Helmet security headers
+- CORS configuration
+- Request validation with express-validator
+
+---
+
+# Data Storage
+
+This project uses local JSON files for data storage.
+
+⚠️ Data persistence is intended for educational purposes and may reset depending on deployment environment.
+
+---
+
+# ID Generation
+
+This API uses UUIDs to generate unique identifiers for users, articles, and comments.
+
+---
+
+# Environment Variables
+
+Create a `.env` file at the root of the project:
+
+```env
+PORT=3000
+JWT_SECRET=your_ultra_secret_key
+RATE_LIMIT_MAX=100
+RATE_LIMIT_WINDOW=900000
+```
+
+---
+
+# Installation
+
+## Clone the repository
+
+```bash
+git clone https://github.com/your-username/NODEJS-BLOG-API.git
+```
+
+---
+
+## Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+## Start the server
+
+```bash
+node app.js
+```
+
+---
+
+# API Testing
+
+This API was tested using:
+
+- Postman
+
+---
+
+# Example JSON Objects
+
+## User Object
+
+```json
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+```
+
+---
+
+## Article Object
+
+```json
+{
+  "title": "My First Article",
+  "content": "This is the content of my article.",
+  "userId": "550e8400-e29b-41d4-a716-446655440000"
+}
+```
+
+---
+
+## Comment Object
+
+```json
+{
+  "title": "Comment title",
+  "content": "This is a comment.",
+  "articleId": "550e8400-e29b-41d4-a716-446655440001",
+  "userId": "550e8400-e29b-41d4-a716-446655440000"
+}
+```
+
+---
+
+# Relationships
+
+- Articles are linked to users through UUIDs
+- Comments are linked to:
+  - an article through `articleId`
+  - a user through `userId`
+
+Data relationships are managed using local JSON storage.
+
+---
+
+# Uploads
+
+Profile pictures are stored locally inside the `uploads/` folder using Multer.
+
+---
+
+# Ownership Protection
+
+Users can only:
+
+- Edit their own articles
+- Delete their own articles
+- Edit their own comments
+- Delete their own comments
+
+Ownership verification is handled through JWT authentication and user ID validation.
+
+---
+
+# Future Improvements
+
+- Database integration
+- Refresh token authentication
+- Swagger API documentation
+- Cloud image storage
+- Automated testing
+
+---
+
+# Author
+
+Backend learning project developed with Node.js and Express.js.
