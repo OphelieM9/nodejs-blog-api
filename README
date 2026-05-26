@@ -267,3 +267,5 @@ Ownership verification is handled through JWT authentication and user ID validat
 # Author
 
 Backend learning project developed with Node.js and Express.js.
+
+Note: This project uses local JSON file storage for learning purposes. Database integration (MongoDB/PostgreSQL) will be added in future versions.
