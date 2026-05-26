@@ -22,9 +22,20 @@ usersRouter.post('/login', validateUserData, async (req, res) => {
     if (!errors.isEmpty()) {
         throw new error400('Invalid user data');
     }
+
     const { email, password } = req.body;
     const result = await loginUser(email, password);
-    res.status(200).json({ message: 'User logged in successfully', token: result.token });
+
+    if (!result.token) {
+        return res.status(401).json({
+            message: result.message
+        });
+    }
+
+    return res.status(200).json({
+        message: result.message,
+        token: result.token
+    });
 });
 
 usersRouter.put('/updateUser/:id', auth, (req, res) => {
