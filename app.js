@@ -8,7 +8,7 @@ import {security} from './config/security.js';
 
 import express from 'express';
 const app = express();
-const PORT = Number(process.env.PORT);
+const PORT = Number(process.env.PORT) || 3000;
 
 security(app);
 
